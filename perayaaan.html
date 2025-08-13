@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selamat Ulang Tahun! 🎂💖</title>
+  <meta name="description" content="Website ulang tahun gemas untuk merayakan hari spesial kamu!" />
+  <meta name="theme-color" content="#ffd8e1" />
+  <!-- Tip: Ganti variabel di bawah lewat data-attributes pada <body> -->
+  <!-- ASET: Taruh file di folder /assets: lagu.mp3, foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg -->
+  <style>
+    /* ====== Reset & Base ====== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: #2a2a2a; background: linear-gradient(160deg, #fff5f7 0%, #ffeaf2 50%, #fff 100%);
+    }
+    :root {
+      --pink: #ff8fb1; --peach: #ffc6b3; --lav: #cdb4db; --yellow:#ffe28a; --mint:#b8f2e6; --dark:#2a2a2a; --white:#fff;
+      --radius: 22px; --shadow: 0 10px 30px rgba(255, 143, 177, .25);
+    }
+
+    /* ====== Cute Floating Background ====== */
+    .floaty { position: fixed; inset: 0; pointer-events:none; overflow:hidden; }
+    .blob { position:absolute; filter: blur(36px); opacity:.35; border-radius:50%; animation: drift 18s ease-in-out infinite; }
+    .b1{ width:380px; height:380px; background:var(--pink); top:-60px; left:-40px; }
+    .b2{ width:300px; height:300px; background:var(--lav); bottom:-40px; right:-60px; animation-delay: -4s; }
+    .b3{ width:220px; height:220px; background:var(--peach); top:40%; right:10%; animation-delay: -8s; }
+    @keyframes drift { 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-30px)} }
+
+    /* ====== Layout ====== */
+    .container { max-width: 1100px; margin: 0 auto; padding: clamp(16px, 4vw, 40px); }
+    .card {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: clamp(16px, 3vw, 28px);
+      backdrop-filter: blur(6px);
+    }
+
+    /* ====== Hero ====== */
+    .hero { display:grid; grid-template-columns: 1.3fr 1fr; gap: clamp(16px, 3vw, 28px); align-items: center; }
+    .hero h1 { font-size: clamp(28px, 5vw, 56px); line-height: 1.05; margin: 0 0 10px; }
+    .hero p.lead { font-size: clamp(16px, 2.6vw, 22px); margin: 0 0 18px; color: #555; }
+    .badges { display:flex; flex-wrap: wrap; gap: 10px; }
+    .badge { background: #fff0f4; color:#d6336c; border:1px dashed #ffc9de; border-radius: 999px; padding: 8px 14px; font-weight:600; font-size: 14px; }
+
+    .hero-media { position:relative; aspect-ratio: 4/3; overflow:hidden; border-radius: var(--radius); }
+    .hero-media img { width:100%; height:100%; object-fit: cover; display:block; }
+    .sticker { position:absolute; top:12px; left:12px; background:#fff; padding:8px 12px; border-radius:999px; font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.06); }
+
+    /* ====== Countdown ====== */
+    .countdown { display:grid; grid-template-columns: repeat(4, minmax(60px, 1fr)); gap: 10px; margin-top: 14px; }
+    .timebox { background: #fff7fb; border:1px solid #ffd6e7; border-radius: 16px; padding: 10px; text-align:center; }
+    .timebox .num { font-size: clamp(20px, 4vw, 36px); font-weight:800; }
+    .timebox .lbl { font-size: 12px; letter-spacing: .5px; color:#7a7a7a; text-transform: uppercase; }
+
+    /* ====== Gallery ====== */
+    .section-title { font-size: clamp(20px, 3.4vw, 32px); margin: 24px 0 12px; }
+    .gallery { display:grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .slide { scroll-snap-align: center; position:relative; border-radius: var(--radius); overflow:hidden; }
+    .slide img { width:100%; height: 60vh; min-height: 320px; object-fit: cover; display:block; }
+    .caption { position:absolute; left:12px; bottom:12px; background: rgba(255,255,255,.85); backdrop-filter: blur(4px); padding:8px 12px; border-radius: 14px; font-weight:600; }
+
+    /* ====== Letter (Modal) ====== */
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px; }
+    .btn { appearance:none; border:0; background: var(--pink); color:#fff; padding: 12px 16px; border-radius: 14px; font-weight:700; cursor:pointer; box-shadow: var(--shadow); transition: transform .08s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.ghost { background:#fff; color:#d6336c; border:1px solid #ffd6e7; }
+
+    .modal { position: fixed; inset: 0; display:none; place-items:center; background: rgba(0,0,0,.25); padding: 20px; }
+    .modal.open { display:grid; }
+    .modal .paper { max-width:680px; background:#fffefa; border:1px solid #ffeeba; border-radius: 18px; padding: 22px; box-shadow: 0 20px 80px rgba(0,0,0,.18); line-height:1.7; }
+    .paper h3 { margin-top:0; }
+
+    /* ====== Footer ====== */
+    footer { text-align:center; color:#777; font-size:14px; padding: 24px 0 12px; }
+
+    /* ====== Floating Music Button ====== */
+    .music { position: fixed; right: 16px; bottom: 16px; z-index: 50; }
+    .music button { width:56px; height:56px; border-radius: 50%; border:0; background: #ff5ca3; color:#fff; font-size:24px; cursor:pointer; box-shadow: 0 10px 20px rgba(255,92,163,.4); position:relative; }
+    .music button::after { content:''; position:absolute; inset:-6px; border-radius:50%; border:2px solid rgba(255,92,163,.35); animation: pulse 1.6s infinite; }
+    .music.paused button { background:#bbb; box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+    @keyframes pulse { 0%{ transform: scale(1); opacity:.8 } 100%{ transform: scale(1.25); opacity:0 } }
+
+    /* ====== Confetti Canvas ====== */
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+      .gallery { grid-auto-columns: 92%; }
+    }
+  </style>
+</head>
+<body
+  data-nama="Sayangku"
+  data-umur="19"
+  data-tanggal="2025-08-14T00:00:00+07:00"
+>
+  <!-- ====== Soft floating blobs ====== -->
+  <div class="floaty" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <!-- ====== Confetti Canvas ====== -->
+  <canvas id="confetti"></canvas>
+
+  <!-- ====== Hero ====== -->
+  <div class="container">
+    <section class="hero card">
+      <div>
+        <h1>Selamat Ulang Tahun, <span id="namaSpan">Sayangku</span>! 🥳💐</h1>
+        <p class="lead">Hari ini kamu genap <strong><span id="umurSpan">19</span> tahun</strong>. Semoga kamu selalu sehat, bahagia, dan semua impian kamu jadi nyata. Aku bangga sama kamu! ✨</p>
+        <div class="badges">
+          <span class="badge">14 Agustus 2025</span>
+          <span class="badge">Wish: BANYAK SENYUM 😊</span>
+          <span class="badge">From: Yang Selalu Sayang 💖</span>
+        </div>
+        <div class="countdown" aria-label="Hitung mundur ke hari H">
+          <div class="timebox"><div class="num" id="d">00</div><div class="lbl">Hari</div></div>
+          <div class="timebox"><div class="num" id="h">00</div><div class="lbl">Jam</div></div>
+          <div class="timebox"><div class="num" id="m">00</div><div class="lbl">Menit</div></div>
+          <div class="timebox"><div class="num" id="s">00</div><div class="lbl">Detik</div></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btnLetter">💌 Buka Surat</button>
+          <button class="btn ghost" id="btnConfetti">🎊 Tembak Konfeti</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <!-- Ganti src dengan /assets/foto1.jpg -->
+        <img id="heroImg" alt="Foto kamu yang cantik" src="data:image/svg+xml;utf8,\
+          <svg xmlns='http://www.w3.org/2000/svg' width='900' height='675'>\
+            <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>\
+              <stop offset='0%' stop-color='%23ffcad4'/>\
+              <stop offset='100%' stop-color='%23b8e0d2'/>\
+            </linearGradient></defs>\
+            <rect width='100%' height='100%' fill='url(%23g)'/>\
+            <g font-family='Inter, Arial' fill='%23222' text-anchor='middle'>\
+              <text x='50%' y='48%' font-size='46' font-weight='800'>Foto Ulang Tahun</text>\
+              <text x='50%' y='58%' font-size='26'>Ganti dengan foto kalian</text>\
+            </g>\
+          </svg>" />
+           <img src="pink manja.jpeg" alt="Foto kamu yang cantik" style="width:20px;height:20px;">
+        <div class="sticker">💖 19th</div>
+      </div>
+    </section>
+
+    <!-- ====== Gallery ====== -->
+    <h2 class="section-title">Galeri Kenangan Kita 📸</h2>
+    <div class="gallery">
+      <figure class="slide card">
+        <img src="barengan.jpeg" alt="Momen 1" onerror="this.src='barengan.jpeg'" />
+        <figcaption class="caption">Waktu ketawa bareng 😆</figcaption>
+      </figure>
+      <figure class="slide card">
+        <img src="shilllaaa.jpeg" alt="Momen 2" onerror="this.src='shilllaaa.jpeg'" />
+        <figcaption class="caption">semanis gula 🍰</figcaption>
+      </figure>
+      <figure class="slide card">
+        <img src="nokerdung.jpeg" alt="Momen 3" onerror="this.src='nokerdung.jpeg'" />
+        <figcaption class="caption">Pose gemes! 🐻</figcaption>
+      </figure>
+      <figure class="slide card">
+        <img src="ukthi.jpeg" alt="Momen 4" onerror="this.src='ukthi.jpeg'" />
+        <figcaption class="caption">Another happy day 🌈</figcaption>
+      </figure>
+    </div>
+
+    <!-- ====== Footer ====== -->
+    <footer>
+      Dibuat dengan penuh ❤️ khusus untuk <span id="namaSpan2">Sayangku</span>.
+    </footer>
+  </div>
+
+  <!-- ====== Modal Letter ====== -->
+  <div class="modal" id="modalLetter" aria-hidden="true" role="dialog" aria-labelledby="titleLetter">
+    <div class="paper">
+      <h3 id="titleLetter">Untuk Kamu yang Paling Manis 🍯</h3>
+      <p>Happy sweet <span id="umurSpan2">19</span>, cinta! Terima kasih sudah hadir dan mewarnai hariku. Aku selalu doakan kamu sehat, selalu jadi versi terbaikmu, dan dikelilingi orang-orang baik. No matter what, I got your back. 💪</p>
+      <p>Semoga tahun ini penuh tawa, petualangan seru, dan kejutan manis. Let’s make more memories together! 💫</p>
+      <p>— Dari aku yang selalu sayang sama kamu 💖</p>
+      <div class="actions" style="justify-content:flex-end; margin-top: 8px;">
+        <button class="btn" id="btnCloseLetter">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Music Control ====== -->
+  <div class="music paused" id="musicCtrl">
+    <button id="btnMusic" aria-label="Putar lagu">♪</button>
+  </div>
+  <!-- Ganti src ke /assets/lagu.mp3 -->
+  <audio id="audio" preload="auto" loop src="Céline Dion - I Love You (Lyrics).mp3"></audio>
+
+  <script>
+    // ====== Personalization from data-attributes ======
+    const root = document.body;
+    const nama = root.dataset.nama || 'Sayangku';
+    const umur = root.dataset.umur || '19';
+    const tanggalStr = root.dataset.tanggal || '2025-08-14T00:00:00+07:00';
+    const tanggalH = new Date(tanggalStr);
+    const namaEls = [document.getElementById('namaSpan'), document.getElementById('namaSpan2')];
+    const umurEls = [document.getElementById('umurSpan'), document.getElementById('umurSpan2')];
+    namaEls.forEach(el => el.textContent = nama);
+    umurEls.forEach(el => el.textContent = umur);
+
+    // ====== Countdown ======
+    const d = document.getElementById('d');
+    const h = document.getElementById('h');
+    const m = document.getElementById('m');
+    const s = document.getElementById('s');
+    function updateCountdown(){
+      const now = new Date();
+      let diff = tanggalH - now;
+      if(diff < 0) diff = 0; // kalau sudah lewat, berhenti hitung mundur
+      const sec = Math.floor(diff/1000);
+      const days = Math.floor(sec/86400);
+      const hours = Math.floor((sec%86400)/3600);
+      const mins = Math.floor((sec%3600)/60);
+      const secs = sec%60;
+      d.textContent = String(days).padStart(2,'0');
+      h.textContent = String(hours).padStart(2,'0');
+      m.textContent = String(mins).padStart(2,'0');
+      s.textContent = String(secs).padStart(2,'0');
+      if(sec === 0){
+        // Hari H! Otomatis ledakkan konfeti
+        shootConfetti(180);
+      }
+    }
+    setInterval(updateCountdown, 1000); updateCountdown();
+
+    // ====== Modal Letter ======
+    const modal = document.getElementById('modalLetter');
+    document.getElementById('btnLetter').addEventListener('click', ()=>{
+      modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    });
+    document.getElementById('btnCloseLetter').addEventListener('click', ()=>{
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    });
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('open'); });
+
+    // ====== Music Control ======
+    const audio = document.getElementById('audio');
+    const musicCtrl = document.getElementById('musicCtrl');
+    const btnMusic = document.getElementById('btnMusic');
+    async function toggleMusic(){
+      try{
+        if(audio.paused){ await audio.play(); musicCtrl.classList.remove('paused'); btnMusic.textContent = '❚❚'; }
+        else { audio.pause(); musicCtrl.classList.add('paused'); btnMusic.textContent = '♪'; }
+      }catch(err){ alert('Klik sekali lagi untuk memutar lagu ya 💖'); }
+    }
+    btnMusic.addEventListener('click', toggleMusic);
+
+    // ====== Confetti ======
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H; function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; } resize();
+    addEventListener('resize', resize);
+
+    const colors = ['#ff5ca3','#ffd166','#95d5b2','#b8c0ff','#ffc6ff'];
+    let pieces = [];
+    function spawnConfetti(count=100){
+      for(let i=0;i<count;i++){
+        pieces.push({
+          x: Math.random()*W,
+          y: -20 - Math.random()*H*0.5,
+          w: 6+Math.random()*8,
+          h: 10+Math.random()*14,
+          c: colors[Math.floor(Math.random()*colors.length)],
+          r: Math.random()*Math.PI,
+          s: 1+Math.random()*3,
+          v: 1+Math.random()*3
+        });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      pieces.forEach(p=>{
+        p.y += p.v; p.x += Math.sin(p.r)*0.8; p.r += 0.06; 
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+      });
+      pieces = pieces.filter(p => p.y < H + 40);
+      requestAnimationFrame(draw);
+    }
+    function shootConfetti(n=120){ spawnConfetti(n); }
+    draw();
+    document.getElementById('btnConfetti').addEventListener('click', ()=> shootConfetti(160));
+
+    // ====== Quality-of-life: auto play on first interaction ======
+    window.addEventListener('pointerdown', ()=>{ if(audio.paused){ toggleMusic(); } }, { once:true });
+
+    // ====== Helpful Dev Hints in Console ======
+    console.log('%cTips:','background:#ffedf4;padding:4px 8px;border-radius:6px');
+    console.log('— Ganti nama, umur, tanggal di <body data-*>');
+    console.log('— Taruh aset di /assets lalu ganti src pada <img> dan <audio>');
+  </script>
+</body>
+</html>
